@@ -191,3 +191,27 @@ else {
   };
   tick();
 }
+
+/* ========= EFEK MIRING FOTO (ikut mouse / sentuhan jari) ========= */
+if (!reduced) {
+  document.querySelectorAll("[data-tilt]").forEach((el) => {
+    const max = 14; // makin besar, makin miring
+    el.style.willChange = "transform";
+
+    const move = (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transition = "transform 120ms ease-out";
+      el.style.transform = `perspective(900px) rotateY(${x * max * 2}deg) rotateX(${-y * max * 2}deg) scale(1.04)`;
+    };
+    const reset = () => {
+      el.style.transition = "transform 700ms cubic-bezier(.2,.8,.2,1)";
+      el.style.transform = "perspective(900px) rotateX(0) rotateY(0) scale(1)";
+    };
+
+    el.addEventListener("pointerdown", move);
+    el.addEventListener("pointermove", move);
+    ["pointerleave", "pointerup", "pointercancel"].forEach((ev) => el.addEventListener(ev, reset));
+  });
+}

@@ -15,6 +15,24 @@
       @theme {
         --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
       }
+
+      /* Mode terang: aksen emas */
+      :root {
+        --color-cyan-300: #e8c766;
+        --color-cyan-400: #d4af37;
+        --color-cyan-500: #c9a227;
+        --color-cyan-600: #946f0f;
+        --color-cyan-700: #7a5a0c;
+      }
+
+      /* Mode malam: balik ke biru */
+      .dark {
+        --color-cyan-300: #67e8f9;
+        --color-cyan-400: #22d3ee;
+        --color-cyan-500: #06b6d4;
+        --color-cyan-600: #0891b2;
+        --color-cyan-700: #0e7490;
+      }
     </style>
   </head>
 
@@ -61,15 +79,17 @@
         </div>
 
         <div data-reveal class="relative mx-auto md:col-span-2">
-          <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl border-2 border-cyan-500"></div>
-          <img src="orang.jpg" alt="Aisy Arkaan Abdurrahman" class="relative h-96 w-80 rounded-3xl object-cover" />
+          <div data-tilt class="relative touch-pan-y">
+            <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl border-2 border-cyan-500"></div>
+            <img src="orang.jpg" alt="Aisy Arkaan Abdurrahman" class="relative h-96 w-80 rounded-3xl object-cover" />
+          </div>
         </div>
       </section>
 
       <!-- Tentang -->
       <section id="tentang" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
         <div data-reveal class="grid items-center gap-12 md:grid-cols-2">
-          <div class="relative mx-auto w-full max-w-xs md:max-w-sm">
+          <div data-tilt class="relative mx-auto w-full max-w-xs touch-pan-y md:max-w-sm">
             <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl border-2 border-cyan-500"></div>
             <div class="absolute inset-0 -translate-x-3 -translate-y-3 rounded-3xl border border-cyan-500/40"></div>
             <img src="ijo.jpg" alt="Aisy" class="relative aspect-[3/4] w-full rounded-3xl object-cover" />
