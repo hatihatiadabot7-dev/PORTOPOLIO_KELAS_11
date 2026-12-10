@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aisy Arkaan Abdurrahman | Portofolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Konfigurasi Tailwind (bukan CSS biasa): font + dark mode lewat tombol -->
+    <style type="text/tailwindcss">
+      @custom-variant dark (&:where(.dark, .dark *));
+      @theme {
+        --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+      }
+    </style>
+  </head>
+
+  <body class="bg-slate-50 font-sans text-slate-600 antialiased transition-colors duration-300 dark:bg-slate-950 dark:text-slate-400">
+    <!-- Progress scroll -->
+    <div id="progress" class="fixed top-0 left-0 z-[60] h-0.5 w-0 bg-cyan-500"></div>
+
+    <!-- Navbar melayang -->
+    <header class="fixed top-4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-5xl -translate-x-1/2">
+      <nav class="flex h-14 items-center justify-between rounded-full border border-slate-200 bg-white/80 px-5 shadow-sm backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80">
+        <a href="#beranda" class="font-extrabold text-slate-900 dark:text-white">Ai<span class="text-cyan-500">sy.</span></a>
+        <ul id="nav-desktop" class="hidden items-center gap-1 text-sm font-medium md:flex"></ul>
+        <div class="flex items-center gap-1">
+          <button id="theme-btn" aria-label="Ganti tema" class="grid size-9 cursor-pointer place-items-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">
+            <i id="theme-icon" class="fa fa-moon-o"></i>
+          </button>
+          <button id="menu-btn" aria-label="Buka menu" class="grid size-9 cursor-pointer place-items-center rounded-full hover:bg-slate-100 md:hidden dark:hover:bg-slate-800">
+            <i class="fa fa-bars"></i>
+          </button>
+        </div>
+      </nav>
+      <ul id="nav-mobile" class="mt-2 hidden flex-col rounded-3xl border border-slate-200 bg-white/95 p-2 backdrop-blur-md md:hidden dark:border-slate-800 dark:bg-slate-900/95"></ul>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section id="beranda" class="mx-auto grid min-h-screen max-w-6xl items-center gap-12 px-6 pt-32 pb-20 md:grid-cols-5">
+        <div data-reveal class="md:col-span-3">
+          <p class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-sm dark:border-slate-800 dark:bg-slate-900">
+            <span class="size-2 rounded-full bg-emerald-500"></span> Siswa SMA IT HSI Boarding School
+          </p>
+          <h1 class="mt-6 text-5xl leading-tight font-extrabold tracking-tight text-slate-900 md:text-7xl dark:text-white">Halo, saya Aisy Arkaan Abdurrahman.</h1>
+          <p class="mt-5 text-2xl font-semibold text-slate-900 dark:text-white">Saya seorang <span id="typed" class="text-cyan-600 dark:text-cyan-400"></span><span class="animate-pulse text-cyan-500">|</span></p>
+          <p class="mt-5 max-w-xl text-lg leading-relaxed">Saya sedang belajar membuat website, mendalami agama Islam, dan bahasa Arab. Di sini kumpulan karya dan project saya.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#project" class="rounded-full bg-slate-900 px-6 py-3 font-semibold text-white hover:bg-cyan-600 dark:bg-white dark:text-slate-900 dark:hover:bg-cyan-300">Lihat project</a>
+            <a
+              href="#kontak"
+              class="rounded-full border border-slate-300 px-6 py-3 font-semibold text-slate-900 hover:border-cyan-500 hover:text-cyan-600 dark:border-slate-700 dark:text-white dark:hover:border-cyan-400 dark:hover:text-cyan-400"
+              >Hubungi saya</a
+            >
+          </div>
+          <div id="socials" class="mt-8 flex gap-3"></div>
+        </div>
+
+        <div data-reveal class="relative mx-auto md:col-span-2">
+          <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl border-2 border-cyan-500"></div>
+          <img src="orang.jpg" alt="Aisy Arkaan Abdurrahman" class="relative h-96 w-80 rounded-3xl object-cover" />
+        </div>
+      </section>
+
+      <!-- Tentang -->
+      <section id="tentang" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
+        <div data-reveal class="grid items-center gap-12 md:grid-cols-2">
+          <div class="relative mx-auto w-full max-w-xs md:max-w-sm">
+            <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl border-2 border-cyan-500"></div>
+            <div class="absolute inset-0 -translate-x-3 -translate-y-3 rounded-3xl border border-cyan-500/40"></div>
+            <img src="ijo.jpg" alt="Aisy" class="relative aspect-[3/4] w-full rounded-3xl object-cover" />
+          </div>
+          <div>
+            <h2 class="text-4xl font-extrabold text-slate-900 dark:text-white">Tentang saya</h2>
+            <p class="mt-5 leading-relaxed">
+              Saya Aisy Arkaan Abdurrahman, kelas 11 SMA di SMA IT HSI Boarding School. Lahir di Jakarta pada 5 Mei 2009. Saya tertarik pada teknologi, khususnya membuat website, serta mempelajari agama Islam dan bahasa Arab.
+            </p>
+            <div id="stats" class="mt-8 grid grid-cols-3 gap-4"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
+        <h2 data-reveal class="text-4xl font-extrabold text-slate-900 dark:text-white">Skills</h2>
+        <div id="skill-cards" class="mt-10 grid gap-5 md:grid-cols-3"></div>
+        <div id="skill-bars" class="mt-12 grid gap-x-12 gap-y-6 md:grid-cols-2"></div>
+      </section>
+
+      <!-- Project -->
+      <section id="project" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
+        <h2 data-reveal class="text-4xl font-extrabold text-slate-900 dark:text-white">Project IT</h2>
+        <div id="project-list" class="mt-10 grid gap-5 md:grid-cols-3"></div>
+      </section>
+
+      <!-- Karya -->
+      <section id="karya" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
+        <h2 data-reveal class="text-4xl font-extrabold text-slate-900 dark:text-white">Karyaku</h2>
+        <p data-reveal class="mt-3">Video dan setoran hafalan yang pernah saya buat.</p>
+        <div id="karya-list" class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
+      </section>
+
+      <!-- Kontak -->
+      <section id="kontak" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
+        <div data-reveal class="rounded-3xl bg-slate-900 px-8 py-16 text-center dark:border dark:border-slate-800 dark:bg-slate-900">
+          <h2 class="text-3xl font-extrabold text-white md:text-5xl">Mau ngobrol atau kerja bareng?</h2>
+          <p class="mx-auto mt-4 max-w-md text-slate-300">Chat saja lewat WhatsApp, atau kirim pesan lewat Instagram.</p>
+          <div id="contact-links" class="mt-8 flex flex-wrap justify-center gap-3"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-200 py-8 text-center text-sm dark:border-slate-800">&copy; <span id="year"></span> Aisy Arkaan Abdurrahman</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
