@@ -54,7 +54,7 @@ const gallery = [
   { img: "berjaket.jpg", caption: "Orang dingin", tag: "Gaya" },
   { img: "vario.jpg", caption: "Vario Malam Hari", tag: "Malam" },
   { img: "motor.jpg", caption: "Night Ride", tag: "Riding" },
-  { img: "gojek.jpg", caption: "Tukang Gojek", tag: "Seru-seruan" },
+  { img: "trio.jpg", caption: "Trio Maut", tag: "Seru-seruan" },
 ];
 
 /* ========= CLASS TAILWIND BERULANG ========= */
