@@ -45,11 +45,11 @@ const works = [["Belajar bahasa Inggris.", "https://drive.google.com/drive/folde
 const gallery = [
   { img: "mio.jpg", caption: "Motor Mio", tag: "Kendaraan" },
   { img: "ganteng.jpg", caption: "Berkelas", tag: "Potret" },
-  { img: "jogging.jpg", caption: "Jogging", tag: "Olahraga" },
+  { img: "run.jpg", caption: "Jogging", tag: "Olahraga" },
   { img: "kucing.jpg", caption: "Kucing", tag: "Momen" },
   { img: "miror.jpg", caption: "Miror", tag: "Gaya" },
   { img: "puncak.jpg", caption: "Muncak", tag: "Perjalanan" },
-  { img: "futsal.jpg", caption: "Halaqah & Kajian", tag: "Kegiatan" },
+  { img: "futsal.jpg", caption: "Futsal", tag: "Olahraga" },
   { img: "mondok.jpg", caption: "Belajar", tag: "Mondok" },
   { img: "berjaket.jpg", caption: "Orang dingin", tag: "Gaya" },
   { img: "vario.jpg", caption: "Vario Malam Hari", tag: "Malam" },
