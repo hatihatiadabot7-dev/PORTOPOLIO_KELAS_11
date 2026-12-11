@@ -5,6 +5,7 @@ const menu = [
   ["skills", "Skills"],
   ["project", "Project"],
   ["karya", "Karya"],
+  ["galeri", "Galeri"],
   ["kontak", "Kontak"],
 ];
 
@@ -40,6 +41,22 @@ const projects = [["Perpustakaan", "Website perpustakaan yang dijalankan di Pyth
 
 const works = [["Belajar bahasa Inggris.", "https://drive.google.com/drive/folders/1X8BDMzZ8CD1obRfFGxb6r7XWmXu5x45E?usp=drive_link", "Google Drive", "fa-folder-open-o"]];
 
+// 12 foto = 3 baris x 4 kolom di layar besar
+const gallery = [
+  { img: "mio.jpg", caption: "Motor Mio", tag: "Kendaraan" },
+  { img: "ganteng.jpg", caption: "Berkelas", tag: "Potret" },
+  { img: "jogging.jpg", caption: "Jogging", tag: "Olahraga" },
+  { img: "kucing.jpg", caption: "Kucing", tag: "Momen" },
+  { img: "miror.jpg", caption: "Miror", tag: "Gaya" },
+  { img: "puncak.jpg", caption: "Muncak", tag: "Perjalanan" },
+  { img: "futsal.jpg", caption: "Halaqah & Kajian", tag: "Kegiatan" },
+  { img: "mondok.jpg", caption: "Belajar", tag: "Mondok" },
+  { img: "berjaket.jpg", caption: "Orang dingin", tag: "Gaya" },
+  { img: "vario.jpg", caption: "Vario Malam Hari", tag: "Malam" },
+  { img: "motor.jpg", caption: "Night Ride", tag: "Riding" },
+  { img: "gojek.jpg", caption: "Tukang Gojek", tag: "Seru-seruan" },
+];
+
 /* ========= CLASS TAILWIND BERULANG ========= */
 const card = "rounded-2xl border border-slate-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-500 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-cyan-400";
 const btn = "inline-flex items-center gap-2 self-start rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-600 dark:bg-white dark:text-slate-900 dark:hover:bg-cyan-300";
@@ -57,9 +74,11 @@ const render = (id, items, fn) => {
 /* ========= RENDER ========= */
 render("nav-desktop", menu, ([id, label]) => `<li><a href="#${id}" data-nav="${id}" class="rounded-full px-3 py-1.5 hover:text-cyan-600 dark:hover:text-cyan-400">${label}</a></li>`);
 render("nav-mobile", menu, ([id, label]) => `<li><a href="#${id}" class="block rounded-2xl px-4 py-3 font-medium hover:bg-slate-100 dark:hover:bg-slate-800">${label}</a></li>`);
+render("footer-nav", menu, ([id, label]) => `<li><a href="#${id}" class="transition hover:text-cyan-600 dark:hover:text-cyan-400">${label}</a></li>`);
 
 const iconLink = ([icon, url, label]) => `<a href="${url}" target="_blank" rel="noopener" aria-label="${label}" class="${iconBtn}"><i class="fa ${icon}"></i></a>`;
 render("socials", socials, iconLink);
+render("footer-socials", socials, iconLink);
 
 render(
   "contact-links",
@@ -121,7 +140,76 @@ render(
   </div>`,
 );
 
+render(
+  "gallery-list",
+  gallery,
+  (item, idx) => `
+  <button type="button" data-reveal data-gallery-index="${idx}" class="group relative aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 text-left transition duration-300 hover:-translate-y-1 hover:border-cyan-500 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900 dark:hover:border-cyan-400">
+    <img src="${item.img}" alt="${item.caption}" class="size-full object-cover transition duration-500 group-hover:scale-105" />
+    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/15 to-transparent opacity-85 transition duration-300 group-hover:opacity-100"></div>
+    <div class="absolute inset-x-0 bottom-0 p-4">
+      <span class="inline-block rounded-full bg-cyan-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-cyan-300 backdrop-blur-sm">${item.tag || "Galeri"}</span>
+      <p class="mt-1.5 text-sm font-bold text-white transition duration-300 group-hover:translate-x-0.5">${item.caption}</p>
+    </div>
+  </button>`,
+);
+
 $("year").textContent = new Date().getFullYear();
+
+/* ========= LIGHTBOX GALERI ========= */
+const lightbox = $("lightbox");
+const lightboxImg = $("lightbox-img");
+const lightboxTitle = $("lightbox-title");
+const lightboxTag = $("lightbox-tag");
+const lightboxCounter = $("lightbox-counter");
+let activePhotoIndex = 0;
+
+function updateLightbox(index) {
+  if (!gallery.length) return;
+  activePhotoIndex = (index + gallery.length) % gallery.length;
+  const item = gallery[activePhotoIndex];
+  lightboxImg.src = item.img;
+  lightboxImg.alt = item.caption;
+  lightboxTitle.textContent = item.caption;
+  lightboxTag.textContent = item.tag || "Galeri";
+  lightboxCounter.textContent = `${activePhotoIndex + 1} / ${gallery.length}`;
+}
+
+function openLightbox(index) {
+  if (!lightbox || !gallery.length) return;
+  updateLightbox(index);
+  lightbox.classList.remove("hidden");
+  lightbox.classList.add("flex");
+  document.body.classList.add("overflow-hidden");
+}
+
+function closeLightbox() {
+  if (!lightbox) return;
+  lightbox.classList.add("hidden");
+  lightbox.classList.remove("flex");
+  document.body.classList.remove("overflow-hidden");
+}
+
+$("gallery-list")?.addEventListener("click", (e) => {
+  const trigger = e.target.closest("[data-gallery-index]");
+  if (!trigger) return;
+  openLightbox(Number(trigger.dataset.galleryIndex));
+});
+
+$("lightbox-close")?.addEventListener("click", closeLightbox);
+$("lightbox-prev")?.addEventListener("click", () => updateLightbox(activePhotoIndex - 1));
+$("lightbox-next")?.addEventListener("click", () => updateLightbox(activePhotoIndex + 1));
+
+lightbox?.addEventListener("click", (e) => {
+  if (e.target === lightbox) closeLightbox();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (!lightbox || lightbox.classList.contains("hidden")) return;
+  if (e.key === "Escape") closeLightbox();
+  else if (e.key === "ArrowLeft") updateLightbox(activePhotoIndex - 1);
+  else if (e.key === "ArrowRight") updateLightbox(activePhotoIndex + 1);
+});
 
 /* ========= TEMA GELAP / TERANG ========= */
 const root = document.documentElement;
