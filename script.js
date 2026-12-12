@@ -26,7 +26,7 @@ const contacts = [
 
 const skillCards = [
   { img: "https://i.pinimg.com/originals/4d/fa/65/4dfa65c5851469a66bd0bacf62b08e24.jpg", title: "Bahasa Arab", text: "Punya dasar untuk berbicara bahasa Arab.", url: "https://id.wikipedia.org/wiki/Bahasa_Arab" },
-  { img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIBel9p-WfA65D30zN3ppQBwG3Op6qCbUeFQ&s", title: "Futsal", text: "Hobi yang sering saya mainkan.", url: "https://id.wikipedia.org/wiki/Futsal" },
+  { img: "https://www.shutterstock.com/image-vector/football-futsal-shield-logo-vector-600w-1607225962.jpg", title: "Futsal", text: "Hobi yang sering saya mainkan.", url: "https://id.wikipedia.org/wiki/Futsal" },
   { img: "https://muhammad-hamka.vercel.app/images/html.png.png", title: "HTML 5", text: "Dasarnya masih sedikit, tapi sudah bisa membuat website.", url: "https://id.wikipedia.org/wiki/HTML" },
 ];
 
