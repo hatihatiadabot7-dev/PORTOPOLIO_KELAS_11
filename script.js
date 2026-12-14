@@ -37,7 +37,7 @@ const skillBars = [
   ["IT", 30],
 ];
 
-const projects = [["Perpustakaan", "Website perpustakaan.", "", "Buka website", "fa-globe"]];
+const projects = [["Perpustakaan", "Website perpustakaan.", "https://perpus-kelas-11.vercel.app/", "Buka website", "fa-globe"]];
 
 const works = [["Belajar bahasa Inggris.", "https://drive.google.com/drive/folders/1X8BDMzZ8CD1obRfFGxb6r7XWmXu5x45E?usp=drive_link", "Google Drive", "fa-folder-open-o"]];
 
