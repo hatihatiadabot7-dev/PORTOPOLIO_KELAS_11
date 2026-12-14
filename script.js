@@ -12,7 +12,7 @@ const menu = [
 const roles = ["pelajar SMA", "pembelajar web", "penuntut ilmu"];
 
 const socials = [
-  ["fa-instagram", "https://www.instagram.com/aisyarkaan.a/", "Instagram"],
+  ["fa-instagram", "https://www.instagram.com/a.aark_/", "Instagram"],
   ["fa-youtube-play", "http://www.youtube.com/@aisyarkaanabdurrahman", "YouTube"],
   ["fa-github", "https://github.com/hatihatiadabot7-dev", "GitHub"],
   ["fa-whatsapp", "https://wa.me/6285817291121", "WhatsApp"],
