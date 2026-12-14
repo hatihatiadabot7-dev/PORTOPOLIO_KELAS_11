@@ -72,9 +72,9 @@ const render = (id, items, fn) => {
 };
 
 /* ========= RENDER ========= */
-render("nav-desktop", menu, ([id, label]) => `<li><a href="#${id}" data-nav="${id}" class="rounded-full px-3 py-1.5 hover:text-cyan-600 dark:hover:text-cyan-400">${label}</a></li>`);
-render("nav-mobile", menu, ([id, label]) => `<li><a href="#${id}" class="block rounded-2xl px-4 py-3 font-medium hover:bg-slate-100 dark:hover:bg-slate-800">${label}</a></li>`);
-render("footer-nav", menu, ([id, label]) => `<li><a href="#${id}" class="transition hover:text-cyan-600 dark:hover:text-cyan-400">${label}</a></li>`);
+render("nav-desktop", menu, ([id, label]) => `<li><a href="#${id}" data-nav="${id}" class="hover-loading-lines rounded-full px-3 py-1.5 hover:text-cyan-600 dark:hover:text-cyan-400">${label}</a></li>`);
+render("nav-mobile", menu, ([id, label]) => `<li><a href="#${id}" class="hover-loading-lines block rounded-2xl px-4 py-3 font-medium hover:bg-slate-100 dark:hover:bg-slate-800">${label}</a></li>`);
+render("footer-nav", menu, ([id, label]) => `<li><a href="#${id}" class="hover-loading-lines transition hover:text-cyan-600 dark:hover:text-cyan-400">${label}</a></li>`);
 
 const iconLink = ([icon, url, label]) => `<a href="${url}" target="_blank" rel="noopener" aria-label="${label}" class="${iconBtn}"><i class="fa ${icon}"></i></a>`;
 render("socials", socials, iconLink);
